@@ -212,8 +212,15 @@ document.addEventListener("click", e => {
   const card = e.target.closest(".project-card");
   if (!card) return;
 
-  const layout = card.dataset.layout || "single";
   const projectLink = card.dataset.link || "#";
+
+  // Redireciona diretamente se o card tiver data-direct-link="true"
+  if (card.dataset.directLink === "true" && projectLink !== "#") {
+    window.open(projectLink, "_blank", "noopener,noreferrer");
+    return;
+  }
+
+  const layout = card.dataset.layout || "single";
 
   // Parse unified media list from data-content
   const mediaList = [];
@@ -243,7 +250,7 @@ document.addEventListener("click", e => {
     images.forEach(src => mediaList.push({ type: "img", url: src }));
     videos.forEach(src => mediaList.push({ type: "video", url: src }));
   }
-
+  
   modal.classList.remove(
     "single-image",
     "single-carousel",
